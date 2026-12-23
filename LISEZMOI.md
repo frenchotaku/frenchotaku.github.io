@@ -2,6 +2,12 @@
 
 Le site est dans `site/`. Toutes les heures, GitHub lance `scripts/maj.mjs`, qui récupère les miniatures des dernières vidéos YouTube, sans les Shorts.
 
+## Modifier les textes
+
+Ouvrez `https://frenchotaku.github.io/modifier/`, cliquez sur un texte, changez-le, puis « Publier ». Il faut une clé GitHub limitée à ce dépôt, avec la permission « Contents » seulement. La page explique comment la créer. Ne mettez jamais cette clé dans un fichier du dépôt.
+
+Dans `site/index.html`, chaque texte modifiable porte un numéro `data-t`, le même en français et en anglais. Les mentions légales, les liens de contact et les titres de vidéos (`reglages.json`) se changent dans les fichiers.
+
 ## Modifier le site
 
 Chaque changement envoyé sur la branche `main` est mis en ligne tout seul, en une minute environ. L'avancement se voit dans l'onglet « Actions ».

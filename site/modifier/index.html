@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Modifier les textes | TheFrenchOtaku</title>
+<link rel="icon" href="../media/icone.png">
+<link rel="stylesheet" href="editeur.css">
+</head>
+<body>
+<header>
+<h1>Modifier les textes</h1>
+<p id="etat" role="status">Chargement…</p>
+<button class="discret" id="annuler" type="button" disabled>Tout annuler</button>
+<button id="publier" type="button" disabled>Publier</button>
+</header>
+<iframe id="page" inert title="Aperçu du site"></iframe>
+<section aria-label="Texte choisi" id="panneau" hidden>
+<div class="champ" id="c-fr"><label for="fr">Français</label><textarea id="fr" rows="2"></textarea></div>
+<div class="champ" id="c-en"><label for="en">Anglais</label><textarea id="en" lang="en" rows="2"></textarea></div>
+<div class="actions"><button class="discret" id="retablir" type="button">Rétablir</button><button id="fermer" type="button">OK</button></div>
+</section>
+<dialog aria-labelledby="d-titre" id="cle">
+<form id="f-cle">
+<h2 id="d-titre">Ta clé GitHub</h2>
+<p>Elle prouve que c’est bien toi. Sans elle, personne ne peut publier depuis cette page.</p>
+<input autocomplete="username" hidden readonly value="frenchotaku">
+<label for="jeton">Clé d’accès</label>
+<input autocomplete="current-password" id="jeton" required spellcheck="false" type="password">
+<p class="aide">Elle reste dans cet onglet et part seulement vers GitHub. Ton navigateur peut l’enregistrer comme un mot de passe. Ne l’envoie à personne.</p>
+<details><summary>Je n’ai pas encore de clé</summary>
+<ol>
+<li><a href="https://github.com/settings/personal-access-tokens/new?name=Textes+du+site&amp;target_name=frenchotaku&amp;expires_in=365&amp;contents=write" rel="noopener noreferrer" target="_blank">Ouvre cette page de GitHub</a>.</li>
+<li>Dans « Repository access », choisis « Only select repositories », puis <strong>frenchotaku.github.io</strong> seulement.</li>
+<li>Dans « Permissions », vérifie que « Contents » est sur « Read and write ». Rien d’autre à ajouter.</li>
+<li>Crée la clé, copie-la et colle-la ici.</li>
+</ol></details>
+<p id="erreur" role="alert"></p>
+<div class="actions"><button class="discret" id="plus-tard" type="button">Plus tard</button><button type="submit">Publier</button></div>
+</form>
+</dialog>
+<script src="editeur.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+@font-face{font-family:"Hanken";src:url(../fonts/hanken-grotesk.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;margin:0;background:#1d1528;color:#fff;font:16px/1.5 Hanken,system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 16px}
+h1{margin:0;font-size:17px}h2{margin:0;font-size:22px}p{margin:0}
+#etat{flex:1 1 220px;color:#d9d5e2}
+button{min-height:44px;padding:8px 20px;border:1px solid #fff;border-radius:4px;background:#fff;color:#1d1528;font:650 16px/1.2 Hanken,system-ui,sans-serif;cursor:pointer}
+button.discret{background:none;color:inherit;border-color:currentColor}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #f0c659;outline-offset:2px}
+iframe{flex:1;min-height:0;width:100%;border:0;background:#fff}
+#panneau{display:grid;grid-template-columns:1fr 1fr auto;gap:12px 16px;align-items:end;padding:14px 16px;border-top:1px solid #6d6380}
+#panneau[hidden],.champ[hidden]{display:none}
+label{display:block;margin-bottom:4px;font-weight:650}
+textarea,input{width:100%;padding:10px 12px;border:1px solid #8b8399;border-radius:4px;background:#fff;color:#1a1c20;font:16px/1.45 Hanken,system-ui,sans-serif}
+textarea{display:block;resize:vertical;max-height:34vh}
+.actions{display:flex;gap:10px;justify-content:flex-end}
+dialog{width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;padding:24px;border:0;border-radius:6px;background:#fff;color:#1a1c20}
+dialog::backdrop{background:rgba(15,10,24,.7)}
+form{display:grid;gap:14px}label+input{margin-top:-10px}
+dialog button[type=submit]{background:#1d1528;border-color:#1d1528;color:#fff}
+.aide{color:#575c66;font-size:15px}#erreur:empty{display:none}#erreur{color:#a3142b;font-weight:650}
+summary{padding:6px 0;font-weight:650;cursor:pointer}ol{margin:6px 0 0;padding-left:22px}li+li{margin-top:6px}a{color:#5b2a6e}
+@media(max-width:700px){#panneau{grid-template-columns:1fr}h1{display:none}}
