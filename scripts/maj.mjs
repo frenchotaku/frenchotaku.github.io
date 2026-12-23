@@ -162,4 +162,8 @@ if (igOk) {
 }
 
 for (const e of erreurs) console.log(`::warning::${e}`);
-if (process.env.GITHUB_OUTPUT) await writeFile(process.env.GITHUB_OUTPUT, `erreur=${erreurs.length ? 'oui' : 'non'}\n`, { flag: 'a' });
+// Email seulement si la panne dure : les données sont réécrites au moins une fois par semaine quand tout va bien.
+const derniere = Date.parse((await lire('site/data/videos.json', {})).maj) || 0;
+const longue = erreurs.some(e => e.startsWith('Instagram')) || Date.now() - derniere > 10 * JOUR;
+const alerter = erreurs.length > 0 && longue && new Date().getUTCHours() === 8; // une fois par jour au plus
+if (process.env.GITHUB_OUTPUT) await writeFile(process.env.GITHUB_OUTPUT, `erreur=${alerter ? 'oui' : 'non'}\n`, { flag: 'a' });

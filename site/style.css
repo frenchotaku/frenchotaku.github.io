@@ -252,6 +252,8 @@ html[data-view=accueil]{--g1:#33203f;--g2:#1f5c55;--g3:#a5433a;--band:#1d1528;--
   .timeline a{min-height:84px;gap:8px;padding:10px 14px}
 }
 
+@media(max-width:820px){.thumbs .im,.feature .im,.thumbs img,.feature img{animation:none}} /* téléphone : images entières tout de suite */
+
 /* Générique */
 .view>.credits{margin-inline:0;padding:clamp(48px,7vw,96px) var(--gut);background:linear-gradient(160deg,var(--g1),var(--band) 62%);color:#fff}
 .credits dl{display:grid;gap:clamp(28px,4vw,48px);margin-top:clamp(24px,4vw,44px)}
