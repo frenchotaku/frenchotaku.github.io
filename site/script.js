@@ -7,10 +7,10 @@ const lang = () => root.dataset.lang, pick = (fr, en) => lang() === 'fr' ? fr : 
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const fade = f => !calm && document.startViewTransition ? document.startViewTransition(f) : f();
 
-/* Vues : #miniatures, #montage, #photo, #conditions, #mentions */
-const NAMES = { miniatures: ['Miniatures', 'Thumbnails'], montage: ['Montage vidéo', 'Video editing'], photo: ['Photographie cosplay', 'Cosplay photography'], conditions: ['Conditions', 'Terms'], mentions: ['Mentions légales', 'Legal notice'] };
+/* Vues : #accueil, #miniatures, #montage, #photo, #conditions, #mentions */
+const NAMES = { accueil: ['', ''], miniatures: ['Miniatures', 'Thumbnails'], montage: ['Montage vidéo', 'Video editing'], photo: ['Photographie cosplay', 'Cosplay photography'], conditions: ['Conditions', 'Terms'], mentions: ['Mentions légales', 'Legal notice'] };
 const label = () => {
-  const v = root.dataset.view; document.title = `${pick(...NAMES[v])} | TheFrenchOtaku`;
+  const v = root.dataset.view; document.title = [pick(...NAMES[v]), 'TheFrenchOtaku'].filter(Boolean).join(' | ');
   $$('nav a').forEach(a => a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
 };
 const show = (v, focus) => { root.dataset.view = v; label(); if (focus) { scrollTo({ top: 0, behavior: 'instant' }); $(`#v-${v} h1`).focus({ preventScroll: true }) } };
@@ -42,19 +42,30 @@ const failed = (sel, link, fr, en) => { $(sel).innerHTML = `<li><a href="${link}
 const CHANNEL = 'https://www.youtube.com/channel/UCgnpV-HAdABE_9xGtPZVfEA';
 const videos = load('videos').then(list => {
   const alt = v => ({ fr: `Miniature : ${v.fr}`, en: `Thumbnail: ${v.en}` });
-  $('[data-list=videos]').innerHTML = list.map((v, i) => `<li><a href="${url(v)}"><span class="im">${img(v, alt(v), !i)}</span><span class="cap">${cap(v)}</span></a></li>`).join('');
+  $('[data-list=videos]').innerHTML = list.map((v, i) => `<li><a href="${url(v)}"><span class="im">${img(v, alt(v), i < 3)}</span><span class="cap">${cap(v)}</span></a></li>`).join('');
+  $('[data-list=wall]').innerHTML = [...list, ...list, ...list].slice(0, 16).map(v => `<img src="${esc(v.src)}" width="1280" height="720" alt="">`).join('');
   const [a, ...rest] = list, big = list[1] || a;
   $('#stage').innerHTML = `<img src="${esc(big.src)}" width="1280" height="720" alt="${esc(alt(big)[lang()])}" data-fr="${esc(alt(big).fr)}" data-en="${esc(alt(big).en)}" loading="lazy">`;
-  $('[data-list=featured]').innerHTML = `<div class="feature"><a href="${url(a)}"><span class="im play">${img(a)}</span><span class="cap">${cap(a)}</span></a></div>`;
+  $('[data-list=featured]').innerHTML = `<div class="glow" aria-hidden="true"><img src="${esc(a.src)}" alt=""></div><div class="feature"><a href="${url(a)}"><span class="im play">${img(a)}</span><span class="cap">${cap(a)}</span></a></div>`;
   $('[data-list=rows]').innerHTML = rest.map(v => `<li><a href="${url(v)}"><span class="im">${img(v)}</span>${cap(v)}</a></li>`).join('');
 }).catch(() => failed('[data-list=videos]', CHANNEL, 'Voir mes miniatures sur YouTube', 'See my thumbnails on YouTube'));
-const who = q => `<a href="https://www.instagram.com/${encodeURIComponent(q)}/">@${esc(q)}</a>`;
-const photos = load('photos').then(list => {
-  if (!list.length) throw 0;
-  $('[data-list=photos]').innerHTML = list.map((p, i) => `<li><figure style="margin:0"><a class="im" href="${esc(p.lien)}">${img(p, p.alt, !i)}</a><figcaption class="cap">${p.titre ? `<strong>${esc(p.titre)}</strong>` : ''}${p.lieu ? `<small>${esc(p.lieu)}</small>` : ''}
-    <dl>${p.credits.map(c => `<div><dt>${T(c.fr, c.en)}</dt><dd>${c.qui.map(who).join(', ')}</dd></div>`).join('')}<div><dt>Photo</dt><dd>${who('frenchotaku.photo')}</dd></div></dl></figcaption></figure></li>`).join('');
-}).catch(() => { $('[data-list=photos]').innerHTML = `<li><a class="insta" href="https://www.instagram.com/frenchotaku.photo/"><strong>${T('Mes photos sont sur Instagram', 'My photos are on Instagram')}</strong><span>@frenchotaku.photo</span></a></li>` });
-Promise.allSettled([videos, photos]).then(() => { setLang(lang()); reveal(); route() });
+/* Posts Instagram (data/instagram.json) : rien n'est chargé depuis Instagram avant le clic */
+const INSTA = 'https://www.instagram.com/';
+const posts = load('instagram').then(list => {
+  const ok = list.map(p => ({ ...p, code: /instagram\.com\/(?:[\w.]+\/)?((?:p|reel)\/[\w-]+)/.exec(p.lien)?.[1] })).filter(p => p.code);
+  if (!ok.length) throw 0;
+  $('#h-meta').hidden = false;
+  $('[data-list=posts]').innerHTML = ok.map(p => `<li><div class="post"><p><strong>${T(p.fr || 'Séance cosplay', p.en || 'Cosplay session')}</strong>${(p.credits || []).map(q => `<a href="${INSTA}${encodeURIComponent(q)}/">@${esc(q)}</a>`).join(' ')}</p><button class="btn" type="button" aria-describedby="h-meta" data-post="${esc(p.code)}">${T('Afficher le post', 'Show the post')}</button></div></li>`).join('');
+}).catch(() => { $('[data-list=posts]').innerHTML = `<li><a class="insta" href="${INSTA}frenchotaku.photo/"><strong>${T('Mes photos sont sur Instagram', 'My photos are on Instagram')}</strong><span>@frenchotaku.photo</span></a></li>` });
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-post]'); if (!b) return;
+  const li = b.closest('li'), lien = `${INSTA}${b.dataset.post}/`;
+  li.innerHTML = `<blockquote class="instagram-media" data-instgrm-permalink="${lien}" data-instgrm-version="14"><a href="${lien}">${T('Voir ce post sur Instagram', 'See this post on Instagram')}</a></blockquote>`;
+  li.tabIndex = -1; li.focus();
+  if (window.instgrm) return window.instgrm.Embeds.process();
+  if (!$('#ig')) document.body.append(Object.assign(document.createElement('script'), { id: 'ig', src: INSTA + 'embed.js', async: true }));
+});
+Promise.allSettled([videos, posts]).then(() => { setLang(lang()); reveal(); route() });
 
 $('#size').addEventListener('input', e => { const i = $('#stage img'); if (i) i.style.width = e.target.value + '%' });
 
