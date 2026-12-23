@@ -1,0 +1,38 @@
+name: Mise à jour et mise en ligne du site
+on:
+  push: { branches: [main] }
+  schedule: [{ cron: '17 * * * *' }]
+  workflow_dispatch:
+permissions: { contents: write, pages: write, id-token: write }
+concurrency: { group: site, cancel-in-progress: false }
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.pages.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v7
+      - name: Récupérer les miniatures et les photos
+        id: maj
+        run: node scripts/maj.mjs
+        env: { INSTAGRAM_TOKEN: '${{ secrets.INSTAGRAM_TOKEN }}' }
+      - name: Enregistrer les nouveautés
+        id: git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A site etat
+          if git diff --cached --quiet; then echo "change=non" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "Mise à jour automatique"
+          git pull --rebase && git push
+          echo "change=oui" >> "$GITHUB_OUTPUT"
+      - if: github.event_name != 'schedule' || steps.git.outputs.change == 'oui'
+        uses: actions/configure-pages@v6
+      - if: github.event_name != 'schedule' || steps.git.outputs.change == 'oui'
+        uses: actions/upload-pages-artifact@v5
+        with: { path: site }
+      - if: github.event_name != 'schedule' || steps.git.outputs.change == 'oui'
+        id: pages
+        uses: actions/deploy-pages@v5
+      - name: Prévenir par email en cas de problème
+        if: steps.maj.outputs.erreur == 'oui'
+        run: exit 1
