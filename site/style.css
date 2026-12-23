@@ -274,6 +274,21 @@ button.im{width:100%;padding:0;border:0;background:none;color:inherit;cursor:poi
 .lecteur{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
 .note{margin-top:6px;color:#d5dcf2;font-size:15px}
 
+/* Travaux pour d'autres créateurs */
+.clients{padding-top:clamp(56px,8vw,104px)}
+.clients ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,40px) clamp(16px,2.2vw,28px);margin-top:clamp(22px,3vw,34px)}
+.clients a{display:block;color:var(--ink);text-decoration:none;font-weight:600;line-height:1.4}
+.clients .t{display:block;margin-top:12px}.clients small{margin-top:2px}
+.clients a:hover .t>span,.clients a:focus-visible .t>span{text-decoration:underline;text-underline-offset:4px}
+.client-mini{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px clamp(28px,5vw,64px);align-items:center;padding-top:clamp(56px,8vw,104px)}
+.client-mini a{display:block}.client-mini p{margin-top:14px;max-width:44ch}
+@media(max-width:1000px){.clients ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+  .client-mini{grid-template-columns:minmax(0,1fr)}
+  .clients ul{grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid var(--line)}
+  .clients a{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.clients .t{margin:0}
+}
+
 /* Navigateurs sans light-dark() : thème clair */
 @supports not (color:light-dark(#fff,#000)){
   :root{color-scheme:light}

@@ -37,3 +37,7 @@ Gardez le message de chaque personne.
 ## Retirer une image pour de bon
 
 `masquer` retire la vidéo du site, mais une copie de sa miniature reste dans l'historique public du dépôt. Pour l'effacer aussi de là, il faut nettoyer l'historique Git ou recréer le dépôt.
+
+## Vidéos montées pour d’autres créateurs
+
+Elles sont écrites dans `site/index.html` (section `clients`), avec leurs images dans `site/media/clients/`. Elles ne se mettent pas à jour toutes seules.
