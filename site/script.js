@@ -46,7 +46,7 @@ const videos = load('videos').then(list => {
   $('[data-list=wall]').innerHTML = [...list, ...list, ...list, ...list].slice(0, 24).map(v => `<img src="${esc(v.src)}" width="1280" height="720" alt="">`).join('');
   const [a, ...rest] = list, big = list[1] || a;
   $('#stage').innerHTML = `<img src="${esc(big.src)}" width="1280" height="720" alt="${esc(alt(big)[lang()])}" data-fr="${esc(alt(big).fr)}" data-en="${esc(alt(big).en)}" loading="lazy">`;
-  $('[data-list=featured]').innerHTML = `<div class="glow" aria-hidden="true"><img src="${esc(a.src)}" alt=""></div><div class="feature"><a href="${url(a)}"><span class="im play">${img(a)}</span><span class="cap">${cap(a)}</span></a></div>`;
+  $('[data-list=featured]').innerHTML = `<div class="glow" aria-hidden="true"><img src="${esc(a.src)}" alt=""></div><div class="feature"><button class="im play" type="button" data-lire="${esc(a.id)}" aria-describedby="h-yt">${img(a)}<span class="vh">${T(`Lire la vidéo : ${esc(a.fr)}`, `Play the video: ${esc(a.en)}`)}</span></button><a href="${url(a)}"><span class="cap">${cap(a)}</span></a><p class="note" id="h-yt">${T("La vidéo se lance avec YouTube, qui reçoit alors votre adresse IP et peut déposer des cookies.", "The video plays through YouTube, which then receives your IP address and may set cookies.")}</p></div>`;
   $('[data-list=rows]').innerHTML = rest.map(v => `<li><a href="${url(v)}"><span class="im">${img(v)}</span>${cap(v)}</a></li>`).join('');
 }).catch(() => failed('[data-list=videos]', CHANNEL, 'Voir mes miniatures sur YouTube', 'See my thumbnails on YouTube'));
 /* Posts Instagram (data/instagram.json) : rien n'est chargé depuis Instagram avant le clic */
@@ -92,3 +92,9 @@ $$('[data-ask]').forEach(f => {
 });
 setLang(lang());
 }
+/* Lecture dans la page : YouTube n'est contacté qu'après le clic */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-lire]'); if (!b) return;
+  const f = Object.assign(document.createElement('iframe'), { src: `https://www.youtube-nocookie.com/embed/${b.dataset.lire}?autoplay=1&rel=0&playsinline=1`, title: document.documentElement.dataset.lang === 'en' ? 'YouTube video' : 'Vidéo YouTube', allow: 'autoplay; encrypted-media; fullscreen; picture-in-picture', allowFullscreen: true, className: 'lecteur' });
+  b.replaceWith(f); f.focus();
+});
