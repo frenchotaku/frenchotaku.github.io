@@ -274,19 +274,27 @@ button.im{width:100%;padding:0;border:0;background:none;color:inherit;cursor:poi
 .lecteur{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
 .note{margin-top:6px;color:#d5dcf2;font-size:15px}
 
+/* Chiffres */
+.stats{padding-top:0;padding-bottom:clamp(56px,8vw,112px)}
+.stats ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(20px,3vw,44px);margin-top:clamp(20px,3vw,32px)}
+.stats strong{display:block;font:400 clamp(25px,2.85vw,39px)/1.1 var(--head);white-space:nowrap;color:var(--w1)}
+.stats li:nth-child(2) strong{color:var(--w2)}.stats li:nth-child(3) strong{color:var(--w3)}.stats li:nth-child(4) strong{color:var(--link)}
+.stats li>span{display:block;margin-top:10px;max-width:26ch}.stats .hint{margin-top:26px}
+@media(max-width:900px){.stats ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.stats ul{grid-template-columns:minmax(0,1fr)}}
+
 /* Travaux pour d'autres créateurs */
+.clients>p{margin-top:12px;max-width:62ch}
+.clients.duo ul{grid-template-columns:repeat(2,minmax(0,1fr))}
 .clients{padding-top:clamp(56px,8vw,104px)}
 .clients ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,40px) clamp(16px,2.2vw,28px);margin-top:clamp(22px,3vw,34px)}
 .clients a{display:block;color:var(--ink);text-decoration:none;font-weight:600;line-height:1.4}
 .clients .t{display:block;margin-top:12px}.clients small{margin-top:2px}
 .clients a:hover .t>span,.clients a:focus-visible .t>span{text-decoration:underline;text-underline-offset:4px}
-.client-mini{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px clamp(28px,5vw,64px);align-items:center;padding-top:clamp(56px,8vw,104px)}
-.client-mini a{display:block}.client-mini p{margin-top:14px;max-width:44ch}
 @media(max-width:1000px){.clients ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){
-  .client-mini{grid-template-columns:minmax(0,1fr)}
-  .clients ul{grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid var(--line)}
-  .clients a{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.clients .t{margin:0}
+  .clients ul,.clients.duo ul{grid-template-columns:minmax(0,1fr)}.clients:not(.duo) ul{gap:0;border-top:1px solid var(--line)}
+  .clients:not(.duo) a{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.clients:not(.duo) .t{margin:0}
 }
 
 /* Navigateurs sans light-dark() : thème clair */
