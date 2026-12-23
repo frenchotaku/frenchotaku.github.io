@@ -75,7 +75,7 @@ $$('[data-ask]').forEach(f => {
   $('[data-mail]', f).addEventListener('click', e => { e.currentTarget.href = `mailto:${MAIL}?subject=${encodeURIComponent(pick(h[2], h[3]))}&body=${encodeURIComponent(text())}` });
   $('[data-copy]', f).addEventListener('click', async () => {
     let ok = true; try { await navigator.clipboard.writeText(text()) } catch (e) { ok = false }
-    $('.hint', f).innerHTML = ok ? T('Demande copiée. Collez-la sur Discord ou dans un email.', 'Request copied. Paste it in Discord or an email.') : T(`Votre navigateur a bloqué la copie. Écrivez-moi à ${MAIL}.`, `Your browser blocked the copy. Write to me at ${MAIL}.`);
+    $('[role=status]', f).innerHTML = ok ? T('Demande copiée. Collez-la sur Discord ou dans un email.', 'Request copied. Paste it in Discord or an email.') : T(`Votre navigateur a bloqué la copie. Écrivez-moi à ${MAIL}.`, `Your browser blocked the copy. Write to me at ${MAIL}.`);
   });
   f.addEventListener('submit', e => e.preventDefault());
 });
