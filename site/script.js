@@ -43,7 +43,7 @@ const CHANNEL = 'https://www.youtube.com/channel/UCgnpV-HAdABE_9xGtPZVfEA';
 const videos = load('videos').then(list => {
   const alt = v => ({ fr: `Miniature : ${v.fr}`, en: `Thumbnail: ${v.en}` });
   $('[data-list=videos]').innerHTML = list.map((v, i) => `<li><a href="${url(v)}"><span class="im">${img(v, alt(v), i < 3)}</span><span class="cap">${cap(v)}</span></a></li>`).join('');
-  $('[data-list=wall]').innerHTML = [...list, ...list, ...list].slice(0, 16).map(v => `<img src="${esc(v.src)}" width="1280" height="720" alt="">`).join('');
+  $('[data-list=wall]').innerHTML = [...list, ...list, ...list, ...list].slice(0, 24).map(v => `<img src="${esc(v.src)}" width="1280" height="720" alt="">`).join('');
   const [a, ...rest] = list, big = list[1] || a;
   $('#stage').innerHTML = `<img src="${esc(big.src)}" width="1280" height="720" alt="${esc(alt(big)[lang()])}" data-fr="${esc(alt(big).fr)}" data-en="${esc(alt(big).en)}" loading="lazy">`;
   $('[data-list=featured]').innerHTML = `<div class="glow" aria-hidden="true"><img src="${esc(a.src)}" alt=""></div><div class="feature"><a href="${url(a)}"><span class="im play">${img(a)}</span><span class="cap">${cap(a)}</span></a></div>`;
