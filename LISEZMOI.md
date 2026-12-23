@@ -5,6 +5,10 @@ Le site est dans `site/`. Toutes les heures, GitHub lance `scripts/maj.mjs`, qui
 - les miniatures des dernières vidéos YouTube, sans les Shorts ;
 - la première photo de chaque post de @frenchotaku.photo, une fois Instagram relié.
 
+## Modifier le site
+
+Chaque changement envoyé sur la branche `main` est mis en ligne tout seul, en une minute environ. L'avancement se voit dans l'onglet « Actions ».
+
 ## Relier Instagram (une seule fois)
 
 À lire avant : « Accord des personnes », plus bas.
