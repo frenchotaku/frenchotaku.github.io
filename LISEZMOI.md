@@ -7,6 +7,8 @@ Le site est dans `site/`. Toutes les heures, GitHub lance `scripts/maj.mjs`, qui
 
 ## Relier Instagram (une seule fois)
 
+À lire avant : « Accord des personnes », plus bas.
+
 1. Le compte Instagram doit être professionnel (type « Créateur »).
 2. Sur https://developers.facebook.com, créez une application avec le cas d'usage Instagram, puis « API setup with Instagram login ».
 3. Dans « Generate access tokens », cliquez sur « Add account », connectez @frenchotaku.photo et copiez le jeton.
@@ -26,7 +28,10 @@ Un post sans aucun @compte n'est pas affiché. Si personne n'est reconnaissable,
 
 ## Accord des personnes
 
-L'accord se demande une seule fois, dans la demande de séance : il vaut pour Instagram et pour le site. Gardez le message de la personne.
+- Photos : la demande de séance ne demande l'accord que pour Instagram. **Avant de relier Instagram au site**, il faut redemander aussi l'accord pour le site, et ajouter `#horssite` aux posts des personnes qui n'ont accepté qu'Instagram.
+- Vidéos et miniatures : la demande contient l'accord pour l'affichage sur le site. Sans « J'accepte », ne pas les afficher.
+
+Gardez le message de chaque personne.
 
 Une photo supprimée d'Instagram disparaît du site à la mise à jour suivante. Pour garder un post hors du site, ajoutez `#horssite` dans sa légende.
 
